@@ -1,5 +1,4 @@
 import React from 'react';
-import './css/TermsOfUse.css';
 
 const TermsOfUse = () => (
   <div className="policy-container">

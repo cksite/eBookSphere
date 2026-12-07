@@ -1,5 +1,4 @@
 import React from 'react';
-import './css/PrivacyPolicy.css';
 
 const PrivacyPolicy = () => (
   <div className="policy-container">

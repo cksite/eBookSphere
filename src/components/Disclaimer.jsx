@@ -1,5 +1,4 @@
 import React from 'react';
-import './css/Disclaimer.css';
 
 const Disclaimer = () => (
   <div className="policy-container">

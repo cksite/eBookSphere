@@ -2,4 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
 
+::selection {
+  background: #f0c7ae;
+  color: #1c1915;
+}
+
+.policy-container {
+  @apply mx-auto max-w-3xl px-5 py-12 sm:px-8;
+}
+
+.policy-container h2 {
+  @apply font-display text-4xl font-semibold tracking-tight text-night;
+}
+
+.policy-container h3 {
+  @apply mt-8 font-display text-xl font-semibold text-night;
+}
+
+.policy-container p {
+  @apply mt-3 text-base leading-7 text-stone-700;
+}

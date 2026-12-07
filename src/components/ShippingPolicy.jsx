@@ -1,5 +1,4 @@
 import React from 'react';
-import './css/ShippingPolicy.css';
 
 const ShippingPolicy = () => (
   <div className="policy-container">

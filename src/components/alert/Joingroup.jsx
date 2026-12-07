@@ -1,58 +1,33 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 function Joingroup() {
+  const [open, setOpen] = useState(true);
+  if (!open) return null;
+
   return (
-    <>
-    <div 
-      className="alert alert-info alert-dismissible fade show" 
-      role="alert" 
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        maxWidth: '800px', 
-        margin: '0 auto', 
-        padding: '20px',
-        textAlign: 'center',
-        borderRadius: '10px',
-        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-      }}
-    >
-      <strong style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Join Our WhatsApp Group!</strong>
-      <p style={{ fontSize: '1.1rem', marginBottom: '20px' }}>Get access to free Udemy courses and connect. 🌟</p>
-      <div className="mt-3">
-        <a
-          href="https://chat.whatsapp.com/HMBVXCYagpa5QoFpeIqgks"
-          target="_blank"
-          className="btn btn-success"
-          role="button"
-          style={{
-            fontWeight: 'bold',
-            backgroundColor: '#25D366',
-            border: 'none',
-            padding: '10px 20px',
-            fontSize: '1.2rem',
-            borderRadius: '5px',
-            transition: 'background-color 0.3s ease',
-          }}
-        >
-              <i className="fab fa-whatsapp" style={{ marginRight: '8px' }}></i>
-           Join Now
-        </a>
+    <div className="border-b border-pine/15 bg-[#e7f4ec] text-pine">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div>
+          <p className="font-semibold">Join the WhatsApp group</p>
+          <p className="text-sm text-pine/80">Free Udemy courses and updates from the same student circle.</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <a
+            href="https://chat.whatsapp.com/HMBVXCYagpa5QoFpeIqgks"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white"
+          >
+            <i className="fab fa-whatsapp mr-2" />
+            Join now
+          </a>
+          <button type="button" className="text-sm font-medium text-pine/70" onClick={() => setOpen(false)}>
+            Dismiss
+          </button>
+        </div>
       </div>
-      <button
-        type="button"
-        className="btn-close"
-        data-bs-dismiss="alert"
-        aria-label="Close"
-        style={{ position: 'absolute', top: '10px', right: '10px' }}
-      ></button>
     </div>
-    <br/>
-    <br/>
-    </>
   );
 }
 
