@@ -1,145 +1,59 @@
+import React, { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import './css/Navbar.css';
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/services', label: 'Services' },
+  { to: '/contact', label: 'Contact' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const menuRef = useRef(null); // Reference for the menu
-  const menuIconRef = useRef(null); // Reference for the menu icon
-
-  const toggleMenu = (event) => {
-    event.stopPropagation(); // Prevent click event from propagating
-    setIsOpen(!isOpen);
-  };
-
-  const handleClickOutside = (event) => {
-    // Check if the click is outside the menu and menu icon
-    if (
-      menuRef.current &&
-      !menuRef.current.contains(event.target) &&
-      menuIconRef.current &&
-      !menuIconRef.current.contains(event.target)
-    ) {
-      setIsOpen(false); // Close the menu if clicked outside
-    }
-  };
-
-  const handleLinkClick = () => {
-    setIsOpen(false); // Close the menu when a link is clicked
-  };
-
-  useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
 
   return (
-    <nav className="navbar">
-      <div className="container">
-        <Link to="/" className="logo">
-          <img src="assets/logom.jpg" alt="Logo" className="logo-img" />
-          <span className="logo-text">eBookSphere</span>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-night/95 text-paper backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-3" onClick={() => setIsOpen(false)}>
+          <img src="/assets/logom.jpg" alt="" className="h-9 w-9 rounded-full object-cover ring-2 ring-clay/70" />
+          <span className="font-display text-xl font-semibold tracking-tight">eBookSphere</span>
         </Link>
 
-        
-          <div className="menu-icon" onClick={toggleMenu} ref={menuIconRef}>
-           <div className={`bar1 ${isOpen ? 'change' : ''}`}></div>
-           <div className={`bar2 ${isOpen ? 'change' : ''}`}></div>
-           <div className={`bar3 ${isOpen ? 'change' : ''}`}></div>
-        </div>
-        
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 md:hidden"
+          aria-expanded={isOpen}
+          aria-label="Toggle menu"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <span className="sr-only">Menu</span>
+          <span className="flex w-4 flex-col gap-1">
+            <span className={`h-0.5 bg-paper transition ${isOpen ? 'translate-y-1.5 rotate-45' : ''}`} />
+            <span className={`h-0.5 bg-paper transition ${isOpen ? 'opacity-0' : ''}`} />
+            <span className={`h-0.5 bg-paper transition ${isOpen ? '-translate-y-1.5 -rotate-45' : ''}`} />
+          </span>
+        </button>
 
-        <ul className={`nav-links ${isOpen ? 'nav-active' : ''}`} ref={menuRef}>
-          <li>
-            <Link to="/" className="nav-link" onClick={handleLinkClick}>
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/about" className="nav-link" onClick={handleLinkClick}>
-              About Us
-            </Link>
-          </li>
-          <li>
-            <Link to="/services" className="nav-link" onClick={handleLinkClick}>
-              Services
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact" className="nav-link" onClick={handleLinkClick}>
-              Contact Us
-            </Link>
-          </li>
-        </ul>
+        <nav className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-4 top-16 flex-col gap-1 rounded-2xl border border-white/10 bg-night p-3 shadow-card md:static md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
+          {links.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              onClick={() => setIsOpen(false)}
+              className={({ isActive }) =>
+                `rounded-full px-4 py-2 text-sm font-medium transition ${
+                  isActive ? 'bg-paper text-night' : 'text-paper/80 hover:bg-white/10 hover:text-paper'
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 };
 
 export default Navbar;
-
-
-
-// previous code 
-
-
-// import React, { useState, useEffect, useRef } from 'react';
-// import { Link } from 'react-router-dom';
-// import './css/Navbar.css';
-
-// const Navbar = () => {
-//   const [isOpen, setIsOpen] = useState(false);
-//   const menuRef = useRef(null); // Reference for the menu
-
-//   const toggleMenu = () => {
-//     setIsOpen(!isOpen);
-//   };
-
-//   const handleClickOutside = (event) => {
-//     // Check if the click is outside the menu
-//     if (menuRef.current && !menuRef.current.contains(event.target)) {
-//       setIsOpen(false); // Close the menu if clicked outside
-//     }
-//   };
-
-//   const handleLinkClick = () => {
-//     setIsOpen(false); // Close the menu when a link is clicked
-//   };
-
-//   useEffect(() => {
-//     document.addEventListener('mousedown', handleClickOutside);
-//     return () => {
-//       document.removeEventListener('mousedown', handleClickOutside);
-//     };
-//   }, []);
-
-//   return (
-//     <nav className="navbar">
-//       <div className="container">
-//         <Link to="/" className="logo">
-//           <img src="assets/logom.jpg" alt="Logo" className="logo-img" />
-//           <span className="logo-text">eBookSphere</span>
-//         </Link>
-
-//         <div className="menu-icon" onClick={toggleMenu}>
-//           <div className={`bar1 ${isOpen ? 'change' : ''}`}></div>
-//           <div className={`bar2 ${isOpen ? 'change' : ''}`}></div>
-//           <div className={`bar3 ${isOpen ? 'change' : ''}`}></div>
-//         </div>
-
-//         <ul className={`nav-links ${isOpen ? 'nav-active' : ''}`} ref={menuRef}>
-//           <li><Link to="/" className="nav-link" onClick={handleLinkClick}>Home</Link></li>
-//           <li><Link to="/about" className="nav-link" onClick={handleLinkClick}>About Us</Link></li>
-//           <li><Link to="/services" className="nav-link" onClick={handleLinkClick}>Services</Link></li>
-//           <li><Link to="/contact" className="nav-link" onClick={handleLinkClick}>Contact Us</Link></li>
-//         </ul>
-//       </div>
-//     </nav>
-//   );
-// };
-
-// export default Navbar;
-

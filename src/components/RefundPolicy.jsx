@@ -1,5 +1,4 @@
 import React from 'react';
-import './css/RefundPolicy.css';
 
 const RefundPolicy = () => (
   <div className="policy-container">

@@ -1,7 +1,6 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import departmentsData from '../data/departments.json';
-import Button from './Button';
 import Uploadorganiser from './alert/Uploadorganiser';
 import Price from './Price';
 
@@ -10,59 +9,68 @@ const Department = () => {
   const department = departmentsData[deptName];
 
   if (!department) {
-    return <h2 className="text-xl font-bold text-red-600">Department not found</h2>;
+    return (
+      <div className="mx-auto max-w-xl px-5 py-20 text-center">
+        <h2 className="font-display text-4xl text-night">Department not found</h2>
+        <p className="mt-3 text-stone-600">That branch is not in the catalog.</p>
+        <Link to="/" className="mt-6 inline-flex rounded-full bg-night px-4 py-2 text-sm font-semibold text-paper">
+          Back to departments
+        </Link>
+      </div>
+    );
   }
 
+  const semesters = Object.keys(department.semesters);
+
   return (
-    <div className="bg-red-300 min-h-screen">
-      <div className="text-center pt-16">
-        <h1 className="text-3xl font-bold mb-6">{deptName} Department</h1>
-        {/* alert */}
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6">
+      <Link to="/" className="text-sm font-medium text-clay hover:underline">
+        All departments
+      </Link>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Department</p>
+          <h1 className="font-display text-4xl text-night sm:text-5xl">{deptName}</h1>
+        </div>
+        <p className="text-sm text-stone-500">{semesters.length} semesters</p>
+      </div>
 
+      <div className="mt-6">
         <Uploadorganiser />
+      </div>
 
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {semesters.map((sem) => {
+          const semesterLink = department.semesters[sem];
+          const available = semesterLink && semesterLink.length > 0;
 
-        <div className="flex flex-wrap justify-center gap-6">
-          {Object.keys(department.semesters).map((sem) => {
-            const semesterLink = department.semesters[sem];
-
-            return (
-              <div
-                className="bg-gray-100 border border-gray-300 rounded-lg p-4 w-64 shadow-md hover:shadow-lg transition-shadow duration-200"
-                key={sem}
-              >
-                <img
-                  // src={`../public/assets/${deptName}/${deptName}${sem}.jpg`}
-                  src={`/assets/${deptName}/${deptName}.jpg`}
-                  alt={`${deptName} Semester ${sem} Organizer`}
-                  className="mb-4 rounded-lg"
-                />
-                <h2 className="text-xl font-semibold mb-2">Semester {sem}</h2>
-
-
-
-                {/* Check if semester link is valid before rendering the button */}
-                {semesterLink && semesterLink.length > 0 ? (
+          return (
+            <article key={sem} className="flex flex-col rounded-3xl border border-mist bg-white p-4 shadow-card">
+              <img
+                src={`/assets/${deptName.toLowerCase()}/${deptName.toLowerCase()}.jpg`}
+                alt={`${deptName} semester ${sem} organizer`}
+                className="mb-4 h-36 w-full rounded-2xl object-cover"
+              />
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Organizer</p>
+              <h2 className="font-display text-2xl text-night">Semester {sem}</h2>
+              <div className="mt-auto pt-4">
+                {available ? (
                   <>
-
-                    {/* adding price component */}
-
                     <Price discountedPrice={0} originalPrice={199} discountPercentage={100} />
-
                     <a href={semesterLink} target="_blank" rel="noopener noreferrer">
-                      {/* <Button name={`Pay For Sem ${sem}`} /> */}
-                      <Button name={`Buy Now`} />
+                      <span className="inline-flex w-full items-center justify-center rounded-full bg-clay px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#a84b1c]">
+                        Buy now
+                      </span>
                     </a>
                   </>
                 ) : (
-                  <span className="text-gray-500 mb-2">Organizer Not Available</span>
+                  <span className="text-sm text-stone-500">Organizer not available</span>
                 )}
               </div>
-            );
-          })}
-        </div>
+            </article>
+          );
+        })}
       </div>
-      <br />
     </div>
   );
 };

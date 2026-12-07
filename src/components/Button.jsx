@@ -1,11 +1,10 @@
 import React from 'react';
-import './css/Button.css';
 
-function Button({name}) {
+function Button({ name }) {
   return (
-    <button className="myButton-btn-9">
-      <span>{name}</span>
-    </button>
+    <span className="inline-flex items-center justify-center rounded-full bg-clay px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a84b1c]">
+      {name}
+    </span>
   );
 }
 
